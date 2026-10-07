@@ -11,7 +11,7 @@ function PokemonCard(props) {
             <h2>{props.name}</h2>
 
             <div className="pokemon-types">
-                <span className="type">{props.type}</span>
+                <span className={`type type-${props.type}`}>{props.type}</span>
             </div>
         </article>
     )

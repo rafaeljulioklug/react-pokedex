@@ -18,17 +18,17 @@ function App() {
             .then(data => setResults(data.results))
     }, [page])
 
-    const promises = results.map(pokemon => {
-        return fetch((pokemon.url), {})
-    })
-
-    Promise.all(promises)
-        .then(responses => {
-            const jsonPromises = responses.map(response => {
-                response.json().then(data => {})
-            })
+    useEffect(() => {
+        const promises = results.map(pokemon => {
+            return fetch(pokemon.url)
+                .then(response => response.json())
         })
 
+        Promise.all(promises)
+            .then(data => {
+                setPokemon(data)
+            })
+    }, [results])
 
   return (
     <>
@@ -37,7 +37,7 @@ function App() {
         <main>
             <Search />
             <PokemonGrid
-                name={pokemon?.name}
+                pokemon={pokemon}
             />
         </main>
     </>
