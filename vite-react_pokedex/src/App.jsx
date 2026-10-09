@@ -8,6 +8,7 @@ function App() {
     const [pokemon, setPokemon] = useState([])
     const [results, setResults] = useState([])
     const [page, setPage] = useState(1)
+    const [loading, setLoading] = useState(false)
 
     const limit = 50
     const offset = (page - 1) * limit
@@ -36,9 +37,29 @@ function App() {
 
         <main>
             <Search />
-            <PokemonGrid
-                pokemon={pokemon}
-            />
+            {loading ? (
+                <p className="loading">Carregando Pokémon...</p>
+            ) : (
+                <PokemonGrid pokemon={pokemon} />
+            )}
+
+            <div className="pagination">
+                <button
+                    onClick={() => setPage(page - 1)}
+                    disabled={page === 1 || loading}
+                >
+                    Anterior
+                </button>
+
+                <span>Página {page}</span>
+
+                <button
+                    onClick={() => setPage(page + 1)}
+                    disabled={loading}
+                >
+                    Próxima
+                </button>
+            </div>
         </main>
     </>
   )

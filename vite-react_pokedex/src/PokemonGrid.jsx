@@ -1,18 +1,17 @@
 import PokemonCard from './PokemonCard.jsx'
 
-function PokemonGrid(props) {
-
+function PokemonGrid({ pokemon }) {
     return (
-        <div className="pokemon-grid">{
-            props.pokemon.map((pokemon) => (
+        <div className="pokemon-grid">
+            {pokemon.map((pokemon) => (
                 <PokemonCard
+                    key={pokemon.id}
                     name={pokemon.name}
                     img={pokemon.sprites.front_default}
-                    numer={pokemon.id}
+                    number={pokemon.id}
                     type={pokemon.types[0].type.name}
                 />
-            ))
-        }
+            ))}
         </div>
     )
 }
