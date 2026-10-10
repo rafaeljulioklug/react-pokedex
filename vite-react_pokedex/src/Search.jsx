@@ -1,12 +1,39 @@
+import {useState} from "react";
+
 function Search() {
+    const [termoBusca, setTermoBusca] = useState("")
+
+    const lidarMudanca = (event) => {
+        setTermoBusca(event.target.value)
+    }
+
+    const lidarBusca = (event) => {
+        event.preventDefault()
+        const url = `https://pokeapi.co/api/v2/pokemon/${termoBusca}`
+        fetch(url)
+            .then(response => {
+                if (response.ok) {
+                    return response.json()
+                }else{
+                    throw new Error("Pokémon não encontrado")
+                }
+            })
+            .then(data=>{
+                console.log(data)
+            })
+            .catch(error => console.error)
+    }
     return (
         <div className="search-container">
-            <input
-                type="text"
-                placeholder="Search Pokémon..."
-            />
-
-            <button>Search</button>
+            <form onSubmit={lidarBusca}>
+                <input
+                    type="text"
+                    placeholder="Search Pokémon..."
+                    onChange={lidarMudanca}
+                    value={termoBusca}
+                />
+                <button>Search</button>
+            </form>
         </div>
     )
 }
