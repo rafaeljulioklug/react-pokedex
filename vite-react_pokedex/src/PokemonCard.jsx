@@ -11,7 +11,11 @@ function PokemonCard(props) {
             <h2>{props.name}</h2>
 
             <div className="pokemon-types">
-                <span className={`type type-${props.type}`}>{props.type}</span>
+                {props.type.map((type) => (
+                    <span key={type} className={`type type-${type}`}>
+                        {type}
+                    </span>
+                ))}
             </div>
         </article>
     )

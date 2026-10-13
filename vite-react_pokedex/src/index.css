@@ -83,10 +83,9 @@ main {
 .pokemon-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  gap: 24px 16px;
 }
 
-/* Card */
 .pokemon-card {
   background-color: white;
   border-radius: 16px;
@@ -94,7 +93,10 @@ main {
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s, box-shadow 0.2s;
-  height: 220px;
+
+  min-height: 260px;
+  box-sizing: border-box;
+
   display: flex;
   flex-direction: column;
   align-items: center;

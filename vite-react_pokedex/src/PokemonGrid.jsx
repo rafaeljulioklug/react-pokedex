@@ -9,7 +9,7 @@ function PokemonGrid({ pokemon }) {
                     name={pokemon.name}
                     img={pokemon.sprites.front_default}
                     number={pokemon.id}
-                    type={pokemon.types[0].type.name}
+                    type={pokemon.types.map((item) => item.type.name)}
                 />
             ))}
         </div>
