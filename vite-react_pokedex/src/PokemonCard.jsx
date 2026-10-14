@@ -1,6 +1,7 @@
 function PokemonCard(props) {
     return (
         <article className="pokemon-card">
+            <span className="pokemon-region">{props.regiao}</span>
             <img
                 src={props.img}
                 alt={props.name}

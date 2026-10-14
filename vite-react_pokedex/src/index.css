@@ -1,4 +1,3 @@
-/* Reset básico */
 * {
   margin: 0;
   padding: 0;
@@ -11,12 +10,10 @@ body {
   color: #222;
 }
 
-/* Container principal */
 #root {
   min-height: 100vh;
 }
 
-/* Header */
 header {
   background-color: #e3350d;
   color: white;
@@ -30,14 +27,12 @@ header h1 {
   font-size: 2rem;
 }
 
-/* Conteúdo */
 main {
   max-width: 1200px;
   margin: 40px auto;
   padding: 0 20px;
 }
 
-/* Busca */
 .search-container {
   display: flex;
   gap: 10px;
@@ -79,7 +74,6 @@ main {
   background-color: #111;
 }
 
-/* Grid dos Pokémon */
 .pokemon-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -125,7 +119,6 @@ main {
   font-size: 0.9rem;
 }
 
-/* Tipos */
 .pokemon-types {
   display: flex;
   justify-content: center;
@@ -246,4 +239,154 @@ main {
 
 .pagination span {
   font-weight: bold;
+}
+
+
+/* ===== POKEMON MODAL ===== */
+
+.pokemon-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.pokemon-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 32px 24px;
+  border-radius: 20px;
+  background-color: white;
+  color: #222;
+  text-align: center;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  animation: modal-entrada 0.2s ease-out;
+}
+
+/* Botão de fechar */
+
+.pokemon-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+
+  background-color: #f1f1f1;
+  color: #333;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pokemon-modal-close:hover {
+  background-color: #ddd;
+}
+
+/* Imagem */
+
+.pokemon-modal-image {
+  display: block;
+  width: 190px;
+  height: 190px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 8px auto 12px;
+}
+
+/* Número e nome */
+
+.pokemon-modal-id {
+  margin: 0;
+  color: #888;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pokemon-modal-name {
+  margin: 6px 0 16px;
+  font-size: 28px;
+  text-transform: capitalize;
+}
+
+/* Tipos */
+
+.pokemon-modal-types {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.pokemon-modal-types .type {
+  padding: 7px 16px;
+  color: white;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+/* Informações */
+
+.pokemon-modal-info {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f5f6f8;
+  text-align: left;
+}
+
+.pokemon-modal-info p {
+  margin: 8px 0;
+  font-size: 15px;
+  text-transform: capitalize;
+}
+
+.pokemon-modal-info strong {
+  color: #333;
+}
+
+/* Animação */
+
+@keyframes modal-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+  .pokemon-modal {
+    padding: 28px 18px;
+  }
+
+  .pokemon-modal-image {
+    width: 160px;
+    height: 160px;
+  }
+
+  .pokemon-modal-name {
+    font-size: 24px;
+  }
 }
