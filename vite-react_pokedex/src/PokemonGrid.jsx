@@ -6,6 +6,7 @@ function PokemonGrid({ pokemon }) {
             {pokemon.map((pokemon) => (
                 <PokemonCard
                     key={pokemon.id}
+                    regiao={pokemon.regiao}
                     name={pokemon.name}
                     img={pokemon.sprites.front_default}
                     number={pokemon.id}

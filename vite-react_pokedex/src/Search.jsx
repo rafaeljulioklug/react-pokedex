@@ -1,6 +1,6 @@
 import {useState} from "react";
 
-function Search() {
+function Search({onPokemonEncontrado}) {
     const [termoBusca, setTermoBusca] = useState("")
 
     const lidarMudanca = (event) => {
@@ -19,9 +19,9 @@ function Search() {
                 }
             })
             .then(data=>{
-                console.log(data)
+                onPokemonEncontrado(data);
             })
-            .catch(error => console.error)
+            .catch(error => console.error(error));
     }
     return (
         <div className="search-container">
@@ -30,7 +30,7 @@ function Search() {
                     type="text"
                     placeholder="Search Pokémon..."
                     onChange={lidarMudanca}
-                    value={termoBusca}
+                    value={termoBusca.trim()}
                 />
                 <button>Search</button>
             </form>
